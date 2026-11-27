@@ -118,4 +118,190 @@ function hideAll(){document.querySelectorAll('.topic').forEach(x=>x.classList.ad
 document.getElementById('search').addEventListener('input',e=>{let term=e.target.value.toLowerCase();document.querySelectorAll('.topic').forEach(s=>s.classList.toggle('hidden',term&&!s.innerText.toLowerCase().includes(term)))});
 window.addEventListener('scroll',()=>{let current='';document.querySelectorAll('main section[id]').forEach(s=>{if(s.getBoundingClientRect().top<170)current=s.id});document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.dataset.id===current))});
 build();
+ 
+// ==========================================
+// RED VELVET — ADVANCED ACADEMIC WING
+// ==========================================
+(function () {
+  const modules = [
+    {
+      id: "morphology",
+      title: "Morphology & Word Formation",
+      intro: "Morphology investigates the internal structure of words, the organisation of morphemes and the processes through which words are formed.",
+      concepts: [
+        ["Morpheme", "The smallest grammatical or lexical unit that contributes meaning or function.", "Un-happi-ness contains three morphemes."],
+        ["Free and bound morphemes", "A free morpheme can occur independently; a bound morpheme must attach to another form.", "Book is free; -s and un- are bound."],
+        ["Inflection", "A grammatical modification that expresses features such as tense, number or comparison without normally creating a new lexeme.", "walk → walked; book → books."],
+        ["Derivation", "A word-formation process that creates a new lexeme, often changing word class or meaning.", "happy → happiness; teach → teacher."],
+        ["Compounding", "Combining two or more lexical bases to form a compound.", "blackboard, greenhouse, classroom."],
+        ["Allomorphy", "Different phonological forms of the same morpheme.", "The plural ending in cats, dogs and buses."]
+      ],
+      analysis: "Unbelievability can be analysed as un- + believe + -able + -ity. Identify the base, the affixes, their order and the word-class changes.",
+      task: "In the word 'disagreement', identify the base and the two affixes. Explain whether each affix is derivational or inflectional.",
+      answer: "Agree is the base. Dis- and -ment are derivational affixes. They contribute to the formation of a new lexeme: disagreement."
+    },
+    {
+      id: "word-classes",
+      title: "Word Classes & Lexical Categories",
+      intro: "Word classes classify words according to their grammatical behaviour and distribution, rather than relying only on their meanings.",
+      concepts: [
+        ["Nouns", "Typically head noun phrases and can function as subjects, objects or complements.", "The student analysed the sentence."],
+        ["Verbs", "Head verb phrases and participate in predication, tense, aspect and voice.", "The student has analysed the sentence."],
+        ["Adjectives", "Typically modify nouns or function as predicative complements.", "a remarkably complex structure; the structure is complex."],
+        ["Adverbs", "Modify verbs, adjectives, other adverbs or clauses.", "She carefully examined the data."],
+        ["Determiners", "Specify or quantify noun phrases.", "the article, several articles, my article."],
+        ["Function words", "Primarily express grammatical relationships rather than carrying substantial lexical meaning.", "the, of, and, although."]
+      ],
+      analysis: "A word's category must be determined through its syntactic distribution. For example, 'fast' can be an adjective in a fast car and an adverb in drive fast.",
+      task: "Identify the word class of 'light' in: 'The light bag contained a light.'",
+      answer: "The first 'light' is an adjective modifying bag. The second 'light' is a noun functioning as the head of the noun phrase."
+    },
+    {
+      id: "syntax-architecture",
+      title: "Phrase & Clause Architecture",
+      intro: "Syntax examines how words combine into hierarchical constituents and how phrases and clauses are organised.",
+      concepts: [
+        ["Constituency", "A constituent is a grammatical unit that functions as part of a larger structure.", "The very intelligent student forms a noun phrase."],
+        ["Phrase structure", "A phrase is organised around a head, which determines its category.", "NP: the final research paper."],
+        ["Head and complement", "The head determines the phrase type; a complement is licensed or selected by that head.", "depend on evidence."],
+        ["Adjunct", "An optional modifier that adds information without being selected by the head.", "worked carefully; arrived yesterday."],
+        ["Finite clauses", "Clauses containing a finite verb form associated with tense or modality.", "She writes every day."],
+        ["Non-finite clauses", "Clauses headed by infinitival, participial or gerund-participial verb forms.", "To understand syntax requires practice."]
+      ],
+      analysis: "In 'The researcher carefully examined the evidence', the subject is a noun phrase and the predicate is a verb phrase. The adverb carefully modifies examined.",
+      task: "Analyse the constituents in: 'The experienced lecturer explained the theory clearly.'",
+      answer: "Subject: The experienced lecturer (NP). Predicate: explained the theory clearly (VP). Within the VP, the theory is an object NP and clearly is an adverbial modifier."
+    },
+    {
+      id: "tense-aspect-mood",
+      title: "Tense, Aspect & Mood",
+      intro: "Tense, aspect and mood are related but distinct grammatical systems. They locate events in time, present their temporal development and express the speaker's perspective or attitude.",
+      concepts: [
+        ["Tense", "Grammatical marking that locates a situation in relation to a temporal reference point.", "She writes; she wrote."],
+        ["Aspect", "Presents the internal temporal organisation of a situation.", "She has written; she was writing."],
+        ["Perfect aspect", "Relates an earlier situation to a later reference point.", "They have completed the study."],
+        ["Progressive aspect", "Presents a situation as ongoing at a reference point.", "They are conducting research."],
+        ["Mood", "A grammatical category associated with clause type and the presentation of situations.", "Indicative, imperative and subjunctive patterns."],
+        ["Temporal reference", "The time understood in context may differ from the grammatical form used.", "The train leaves tomorrow."]
+      ],
+      analysis: "Do not assume every present-tense form describes present time. In 'The conference begins tomorrow', the present form expresses a scheduled future event.",
+      task: "Analyse the tense and aspect in: 'She had been studying for three hours.'",
+      answer: "The verb phrase is past perfect progressive: had expresses past tense, have expresses perfect aspect, and been studying expresses progressive aspect."
+    },
+    {
+      id: "modality",
+      title: "Modality & Modal Auxiliaries",
+      intro: "Modality concerns possibility, necessity, obligation, permission, ability and the speaker's assessment of propositions.",
+      concepts: [
+        ["Epistemic modality", "Expresses an assessment of the likelihood or possibility of a proposition.", "She might be at the library."],
+        ["Deontic modality", "Expresses obligation, permission or prohibition.", "Students must submit the assignment."],
+        ["Dynamic modality", "Concerns ability or disposition of the subject.", "She can speak three languages."],
+        ["Modal auxiliaries", "Auxiliaries such as can, could, may, might, must, shall, should, will and would.", "You should revise the chapter."],
+        ["Modal strength", "Modal expressions differ in the degree of certainty or force they communicate.", "must, should, may, might."],
+        ["Context", "The interpretation of a modal depends on the situation and speaker intention.", "You can leave now."]
+      ],
+      analysis: "The modal 'must' can express strong epistemic inference or deontic obligation. Context determines which interpretation is intended.",
+      task: "Explain the difference between 'She must be tired' and 'She must finish the report.'",
+      answer: "The first expresses epistemic necessity: the speaker strongly infers that she is tired. The second expresses deontic obligation: she is required to finish the report."
+    },
+    {
+      id: "voice-valency",
+      title: "Voice, Valency & Transitivity",
+      intro: "This area examines how verbs organise participants and how grammatical voice influences the relationship between semantic roles and syntactic functions.",
+      concepts: [
+        ["Transitivity", "Concerns the number and type of complements associated with a verb.", "She opened the door."],
+        ["Intransitive verbs", "Verbs that do not take a direct object in the relevant construction.", "The child laughed."],
+        ["Ditransitive verbs", "Verbs that can occur with two object-like complements.", "She gave the student a book."],
+        ["Active voice", "Typically presents the agent as the grammatical subject.", "The researcher analysed the data."],
+        ["Passive voice", "Typically promotes the affected participant to subject position.", "The data were analysed."],
+        ["Valency", "The argument structure and participant requirements associated with a predicate.", "give typically involves a giver, a recipient and something given."]
+      ],
+      analysis: "The passive does not simply change word order. It changes the mapping between semantic roles and grammatical functions.",
+      task: "Transform 'The committee approved the proposal' into the passive and identify the grammatical subject.",
+      answer: "The proposal was approved by the committee. The proposal becomes the grammatical subject, while the committee remains the agent in the by-phrase."
+    },
+    {
+      id: "semantics-pragmatics",
+      title: "Semantics & Pragmatics",
+      intro: "Semantics investigates conventional linguistic meaning, while pragmatics examines how meaning is interpreted in context.",
+      concepts: [
+        ["Lexical semantics", "Studies relationships and meaning structures between words.", "Synonymy, antonymy and hyponymy."],
+        ["Compositionality", "The meaning of a complex expression is built from its parts and their structural combination.", "The old house is not equivalent to the house is old in every context."],
+        ["Entailment", "A relationship in which the truth of one proposition guarantees another.", "She is a widow entails that she was married."],
+        ["Presupposition", "Information treated as backgrounded or assumed in an utterance.", "She stopped smoking presupposes that she smoked before."],
+        ["Implicature", "Meaning inferred through context and conversational expectations.", "Some students passed may suggest that not all passed."],
+        ["Speech acts", "Utterances can perform actions such as requesting, promising or apologising.", "Could you open the window?"]
+      ],
+      analysis: "Distinguish what a sentence conventionally encodes from what a speaker communicates through context and inference.",
+      task: "What may be implied by the statement 'Some of the students passed'?",
+      answer: "It may conversationally implicate that not all students passed. However, this is cancellable and is not a strict semantic entailment."
+    },
+    {
+      id: "corpus-research",
+      title: "Corpus Linguistics & Grammar Research",
+      intro: "Corpus linguistics uses systematically collected language data to investigate patterns of actual usage. Research methods help evaluate grammatical claims with evidence.",
+      concepts: [
+        ["Corpus", "A principled collection of language data assembled for linguistic investigation.", "A corpus of academic journal articles."],
+        ["Frequency", "Measures how often a linguistic item or pattern occurs.", "Occurrences per million words."],
+        ["Collocation", "A tendency for words to occur together more frequently than expected.", "strong evidence; heavy rain."],
+        ["Register", "Language variation associated with communicative situations and purposes.", "Academic, conversational and professional language."],
+        ["Concordance", "A display of a search term in its surrounding textual context.", "A keyword-in-context (KWIC) line."],
+        ["Research validity", "The extent to which a method measures or supports the claim it is intended to investigate.", "A representative corpus supports stronger generalisations."]
+      ],
+      analysis: "A frequent pattern is not automatically a grammatical rule. Researchers must consider corpus composition, register, sampling and contextual interpretation.",
+      task: "Why is a corpus containing only informal text unsuitable for making broad claims about academic writing?",
+      answer: "The corpus is not representative of academic writing. Register differences may affect vocabulary, syntax and frequency patterns, limiting the generalisability of findings."
+    }
+  ];
+
+  const wing = document.createElement("style");
+  wing.textContent = `
+    .academic-banner{background:linear-gradient(120deg,#310716,#741c3c);color:#fff5e9;padding:22px;margin:18px 0;border:1px solid #d8b46a}
+    .academic-banner h2{color:#f4d99e}
+    .academic-card{border-top:3px solid #d8b46a}
+    .academic-card details{background:#fff7e9;border:1px solid #ead7ad;padding:13px 15px;margin-top:14px}
+    .academic-card summary{cursor:pointer;color:#64132f;font-weight:bold}
+    .academic-card .concept-table td:first-child{font-weight:bold;color:#64132f;width:20%}
+  `;
+  document.head.appendChild(wing);
+
+  const banner = `
+    <section class="academic-banner">
+      <div class="section-kicker">The advanced academic collection</div>
+      <h2>THE UNIVERSITY RESEARCH WING</h2>
+      <p>Go beyond identifying grammatical errors. Explore how language is structured, interpreted, researched and taught.</p>
+      <p><b>Eight specialist study domains · Analytical examples · Guided self-assessment</b></p>
+    </section>`;
+
+  content.insertAdjacentHTML("beforeend", banner);
+
+  modules.forEach((m, index) => {
+    nav.insertAdjacentHTML("beforeend",
+      `<a href="#${m.id}" data-id="${m.id}">✦ ${String(index + 12).padStart(2,"0")} · ${m.title}</a>`
+    );
+
+    content.insertAdjacentHTML("beforeend", `
+      <section class="card topic academic-card" id="${m.id}">
+        <div class="section-kicker">Advanced academic wing · Study ${index + 1}</div>
+        <h2>${m.title}</h2>
+        <p class="lead">${m.intro}</p>
+        <h3>01 · Core theoretical concepts</h3>
+        <table class="concept-table">
+          <thead><tr><th>Concept</th><th>Academic explanation</th><th>Illustration</th></tr></thead>
+          <tbody>${m.concepts.map(c => `<tr><td>${c[0]}</td><td>${c[1]}</td><td>${c[2]}</td></tr>`).join("")}</tbody>
+        </table>
+        <h3>02 · Analytical application</h3>
+        <div class="note">${m.analysis}</div>
+        <h3>03 · Researcher's self-check</h3>
+        <p><b>Question:</b> ${m.task}</p>
+        <details>
+          <summary>Reveal the model explanation</summary>
+          <p>${m.answer}</p>
+        </details>
+        <p class="small">Study recommendation: identify the concept, explain its grammatical mechanism, analyse the example, and justify your interpretation.</p>
+      </section>
+    `);
+  });
+})();
+
 </script></body></html>
